@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Notes App</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+  <link rel="icon" type="image/png" href="imgs/fav.png">
+
+<link rel="shortcut icon" href="imgs/fav.png" type="image/x-icon">
+
+<link rel="apple-touch-icon" href="imgs/fav.png">
+</head>
+
+<body class="bg-gray-100 dark:bg-gray-900 transition-all duration-300">
+
+  <!-- MAIN -->
+  <div class="min-h-screen flex">
+
+    <!-- SIDEBAR -->
+    <aside
+      class="w-[260px] bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 p-5 hidden md:block"
+    >
+
+      <!-- LOGO -->
+      <div class="flex items-center gap-3 mb-10">
+        <div
+          class="w-10 h-10 rounded-xl bg-blue-500 flex items-center justify-center text-white"
+        >
+          <i class="fa-solid fa-note-sticky"></i>
+        </div>
+
+        <div>
+          <h1 class="text-xl font-bold text-gray-800 dark:text-white">
+            Notes
+          </h1>
+
+          <p class="text-sm text-gray-500">
+            Productivity App
+          </p>
+        </div>
+      </div>
+
+      <!-- BUTTONS -->
+      <div class="space-y-3">
+
+        <!-- ADD NOTE -->
+        <button
+          id="openModalBtn"
+          class="w-full bg-blue-500 hover:bg-blue-600 text-white py-3 rounded-xl transition-all duration-300 font-medium"
+        >
+          <i class="fa-solid fa-plus mr-2"></i>
+          Add Note
+        </button>
+
+        <!-- DARK MODE -->
+        <button
+          id="themeToggle"
+          class="w-full bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white py-3 rounded-xl transition-all duration-300"
+        >
+          <i class="fa-solid fa-moon mr-2"></i>
+          Dark Mode
+        </button>
+
+      </div>
+
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="flex-1 p-5 md:p-8">
+
+      <!-- HEADER -->
+      <header
+        class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8"
+      >
+
+        <!-- TITLE -->
+        <div>
+          <h2 class="text-3xl font-bold text-gray-800 dark:text-white">
+            My Notes
+          </h2>
+
+          <p class="text-gray-500 mt-1">
+            Organize your thoughts easily
+          </p>
+        </div>
+
+        <!-- SEARCH -->
+        <div class="relative w-full md:w-[350px]">
+
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search notes..."
+            class="w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl py-3 pl-12 pr-4 outline-none text-gray-800 dark:text-white focus:ring-2 focus:ring-blue-500"
+          />
+
+          <i
+            class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+          ></i>
+
+        </div>
+
+      </header>
+
+      <!-- NOTES GRID -->
+      <section
+        id="notesContainer"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+      >
+
+        <!-- NOTE CARD -->
+        <div
+          class="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-sm hover:shadow-lg transition-all duration-300"
+        >
+
+          <!-- TOP -->
+          <div class="flex items-start justify-between mb-4">
+
+            <h3 class="text-xl font-semibold text-gray-800 dark:text-white">
+              Meeting Notes
+            </h3>
+
+            <div class="flex gap-2">
+
+              <!-- EDIT -->
+              <button
+                class="w-9 h-9 rounded-lg bg-yellow-100 text-yellow-600 hover:scale-110 transition"
+              >
+                <i class="fa-solid fa-pen"></i>
+              </button>
+
+              <!-- DELETE -->
+              <button
+                class="w-9 h-9 rounded-lg bg-red-100 text-red-600 hover:scale-110 transition"
+              >
+                <i class="fa-solid fa-trash"></i>
+              </button>
+
+            </div>
+
+          </div>
+
+          <!-- CONTENT -->
+          <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-5">
+            Finish the dashboard UI and connect localStorage functionality.
+          </p>
+
+          <!-- FOOTER -->
+          <div class="flex items-center justify-between">
+
+            <span
+              class="text-sm text-gray-400"
+            >
+              15 May 2026
+            </span>
+
+            <span
+              class="bg-blue-100 text-blue-600 text-xs px-3 py-1 rounded-full"
+            >
+              Work
+            </span>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- MODAL -->
+  <div
+    id="noteModal"
+    class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4"
+  >
+
+    <!-- BOX -->
+    <div
+      class="bg-white dark:bg-gray-800 w-full max-w-lg rounded-2xl p-6"
+    >
+
+      <!-- HEADER -->
+      <div class="flex items-center justify-between mb-6">
+
+        <h2 class="text-2xl font-bold text-gray-800 dark:text-white">
+          Add Note
+        </h2>
+
+        <button
+          id="closeModalBtn"
+          class="text-gray-500 hover:text-red-500 text-xl"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+      </div>
+
+      <!-- FORM -->
+      <form id="noteForm" class="space-y-5">
+
+        <!-- TITLE -->
+        <div>
+
+          <label
+            class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300"
+          >
+            Note Title
+          </label>
+
+          <input
+            type="text"
+            id="noteTitle"
+            placeholder="Enter title..."
+            class="w-full bg-gray-100 dark:bg-gray-700 rounded-xl px-4 py-3 outline-none text-gray-800 dark:text-white focus:ring-2 focus:ring-blue-500"
+          />
+
+        </div>
+
+        <!-- CONTENT -->
+        <div>
+
+          <label
+            class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300"
+          >
+            Note Content
+          </label>
+
+          <textarea
+            id="noteContent"
+            rows="5"
+            placeholder="Write your note..."
+            class="w-full bg-gray-100 dark:bg-gray-700 rounded-xl px-4 py-3 outline-none resize-none text-gray-800 dark:text-white focus:ring-2 focus:ring-blue-500"
+          ></textarea>
+
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="flex justify-end gap-3">
+
+          <button
+            type="button"
+            id="cancelBtn"
+            class="px-5 py-3 rounded-xl bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="px-5 py-3 rounded-xl bg-blue-500 hover:bg-blue-600 text-white"
+          >
+            Save Note
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <!-- JS -->
+  <script src="app.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+  }
+</script>
+
+</body>
+</html>
